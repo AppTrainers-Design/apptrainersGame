@@ -1,0 +1,72 @@
+/*
+ * Design tokens pulled from the Figma variables (collections "AT • Primitives" and "AT • UI").
+ * Names follow the Web code syntax set in Figma: var(--at-color-brand-primary) and so on.
+ */
+:root {
+  /* colour */
+  --at-color-brand-primary: #f53748;
+  --at-color-brand-player: #f33749;
+  --at-color-brand-play: #ffdc31;
+  --at-color-text-primary: #191820;
+  --at-color-text-player: #191927;
+  --at-color-text-secondary: #646373;
+  --at-color-text-hint: #717387;
+  --at-color-text-caption: #72748b;
+  --at-color-text-heading-muted: #514f58;
+  --at-color-text-search: #53505a;
+  --at-color-text-action: #d1243e;
+  --at-color-text-favorite: #ce1936;
+  --at-color-text-on-play: #21182e;
+  --at-color-surface-card: #ffffff;
+  --at-color-surface-canvas: #f8f8fc;
+  --at-color-surface-control: #f4f5fa;
+  --at-color-surface-player: #161724;
+  --at-color-surface-brand-subtle: #ffeef0;
+  --at-color-surface-favorite: #ffebee;
+  --at-color-border-default: #dadae4;
+  --at-color-border-subtle: #ecebf1;
+  --at-color-border-card: #ebebf4;
+  --at-color-game-mew: #5c13af;
+  --at-color-game-mahjoob: #1162a8;
+  --at-color-game-lala: #087681;
+  --at-color-game-carrom: #9b401b;
+  --at-color-game-words: #123594;
+  --at-color-overlay-badge: #ffffff26;
+  --at-color-overlay-badge-border: #ffffff42;
+  --at-color-overlay-sparkle: #ffffffd1;
+
+  /* layout */
+  --at-layout-sidebar: 224px;
+  --at-layout-desktop: 1536px;
+  --at-layout-content: 1178px;
+  --at-layout-card: 376px;
+  --at-layout-player-height: 663px;
+  --at-layout-toolbar: 84px;
+  --at-layout-control: 48px;
+  --at-layout-icon: 24px;
+
+  /* type */
+  --at-font-cairo: 'Cairo Variable', 'Cairo', system-ui, sans-serif;
+  --at-font-nunito: 'Nunito Variable', 'Nunito', 'Cairo Variable', system-ui, sans-serif;
+
+  /* shadows used across cards */
+  --at-shadow-card: 0 4.574px 6.404px #1c0f3b14;
+  --at-shadow-tile: 0 4px 6px #140a381a;
+  --at-shadow-search: 0 2.568px 2.996px #140a3824;
+
+  --at-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tailwind theme: expose the brand colours as utilities (bg-brand, text-ink …). */
+@theme inline {
+  --color-brand: var(--at-color-brand-primary);
+  --color-ink: var(--at-color-text-primary);
+  --color-muted: var(--at-color-text-secondary);
+  --color-canvas: var(--at-color-surface-canvas);
+  --color-card: var(--at-color-surface-card);
+  --color-line: var(--at-color-border-default);
+  --font-cairo: var(--at-font-cairo);
+  --font-nunito: var(--at-font-nunito);
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 80rem;
+}

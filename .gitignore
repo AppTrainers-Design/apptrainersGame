@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+*.log
+# local design records and Figma working files
+private/

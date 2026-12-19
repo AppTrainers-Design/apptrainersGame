@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background: var(--at-color-surface-canvas);
+    color: var(--at-color-text-primary);
+    font-family: var(--at-font-cairo);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--at-color-surface-canvas);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--at-color-brand-primary) 70%, white);
+    outline-offset: 2px;
+  }
+
+  img {
+    max-width: none;
+  }
+}
+
+@layer components {
+  /* Latin game names (Mew Fingers, Carrom20) use Nunito, everything else Cairo. */
+  .at-latin {
+    font-family: var(--at-font-nunito);
+  }
+
+  .at-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* An icon drawn from an SVG file as a mask, so it can take the current text colour. */
+  .at-mask-icon {
+    display: inline-block;
+    flex: none;
+    background-color: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+  }
+
+  /* Sprite crops: an absolutely positioned <img> inside a clipping box. */
+  .at-crop {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .at-crop > img {
+    position: absolute;
+    max-width: none;
+    display: block;
+  }
+
+  /* Pill buttons shared by many screens */
+  .at-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: filter 0.15s var(--at-ease), transform 0.15s var(--at-ease), background-color 0.15s;
+  }
+  .at-pill:hover {
+    filter: brightness(0.97);
+  }
+  .at-pill:active {
+    transform: translateY(1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Scaled components: a desktop piece keeps the proportions of its Figma frame at any width.
+ * The wrapper is a size container; the inner element sets --u = one Figma pixel, and every
+ * length inside is written as calc(N * var(--u)). Registered as <length> so it resolves once.
+ */
+@property --u {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px;
+}
+
+.at-cq {
+  container-type: inline-size;
+}
+
+/* Player focus / full screen: the page behind stops scrolling. */
+html.at-lock,
+html.at-lock body {
+  overflow: hidden;
+}
+
+/* Card grids (responsive spec: mobile 2 columns / 10, tablet 3 columns / 16). */
+.at-grid-mobile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.at-grid-tablet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.at-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The black "… على App Store" pill closing the mobile and tablet pages. */
+.at-store-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 26px;
+  background: var(--at-color-text-primary);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+  transition: filter 0.15s, transform 0.15s var(--at-ease);
+}
+.at-store-pill:hover {
+  filter: brightness(1.25);
+}
+.at-store-pill:active {
+  transform: translateY(1px);
+}
