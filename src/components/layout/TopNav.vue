@@ -8,7 +8,7 @@ import { img } from '@/data/assets'
 
 /*
  * Mobile/Header (96 tall) and Tablet/Header (100 tall): logo, the App Store pill on the home
- * page or "رجوع" elsewhere, and the four tabs (الرئيسية · كل الألعاب · المفضلة · بحث).
+ * page or "رجوع" elsewhere, and the three tabs (الرئيسية · كل الألعاب · بحث).
  */
 defineProps<{ variant: 'mobile' | 'tablet' }>()
 const route = useRoute()
@@ -19,7 +19,6 @@ const isHome = computed(() => route.name === 'home')
 const tabs: { key: TabKey; label: string; to: () => object }[] = [
   { key: 'home', label: 'nav.home', to: to.home },
   { key: 'games', label: 'nav.games', to: to.games },
-  { key: 'favorites', label: 'nav.favorites', to: to.favorites },
   { key: 'search', label: 'nav.search', to: () => to.search() },
 ]
 </script>
@@ -61,9 +60,11 @@ const tabs: { key: TabKey; label: string; to: () => object }[] = [
   height: 44px;
   margin-top: 3px;
 }
+/* Upsat logo (560×253): the full 44px row height, as wide as that makes it */
 .tnav-logo {
   display: block;
   height: 44px;
+  aspect-ratio: 560 / 253;
   border-radius: 6px;
 }
 .tnav-logo img {
@@ -109,13 +110,10 @@ const tabs: { key: TabKey; label: string; to: () => object }[] = [
   color: #fff;
 }
 
-/* mobile: 390 frame, 16px sides; بحث is a fixed 51px tab */
+/* mobile: 390 frame, 16px sides; three equal tabs */
 .tnav--mobile {
   height: 96px;
   padding-inline: 16px;
-}
-.tnav--mobile .tnav-logo {
-  width: 130px;
 }
 .tnav--mobile .tnav-pill {
   width: 84px;
@@ -124,17 +122,11 @@ const tabs: { key: TabKey; label: string; to: () => object }[] = [
 .tnav--mobile .tnav-tab {
   font-size: 13px;
 }
-.tnav--mobile .tnav-tab--search {
-  flex: 0 0 51px;
-}
 
-/* tablet: 834 frame, 32px sides; four equal tabs */
+/* tablet: 834 frame, 32px sides; three equal tabs */
 .tnav--tablet {
   height: 100px;
   padding-inline: 32px;
-}
-.tnav--tablet .tnav-logo {
-  width: 148px;
 }
 .tnav--tablet .tnav-pill {
   width: 92px;

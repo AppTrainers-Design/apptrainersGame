@@ -2,12 +2,11 @@
 import { computed } from 'vue'
 import GamePoster from './GamePoster.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
-import SaveButton from '@/components/ui/SaveButton.vue'
 import { useLocale } from '@/composables/useLocale'
 import { games, storeUrl, type GameId } from '@/data/games'
 
 /*
- * Desktop game card (Figma 344×294.6, "كل الألعاب" grid): artwork, heart, App Store icon,
+ * Desktop game card (Figma 344×294.6, "كل الألعاب" grid): artwork, App Store icon,
  * name, category and the "تحميل" pill. The card scales as one piece with its grid column.
  */
 const props = defineProps<{ game: GameId }>()
@@ -24,12 +23,6 @@ const g = computed(() => games[props.game])
         <span class="dcard-name" :class="{ 'at-latin': g.latin }">{{ gameName(game) }}</span>
         <span class="dcard-cat">{{ t(`categories.${g.category}`) }}</span>
       </RouterLink>
-      <SaveButton
-        class="dcard-save"
-        :game="game"
-        size="calc(40.255 * var(--u))"
-        icon-size="calc(20.128 * var(--u))"
-      />
       <a class="dcard-get at-pill" :href="storeUrl(game)" target="_blank" rel="noopener">{{ t('details.download') }}</a>
     </article>
   </div>
@@ -90,11 +83,6 @@ const g = computed(() => games[props.game])
   line-height: calc(27.447 * var(--u));
   font-weight: 700;
   color: var(--at-color-text-secondary);
-}
-.dcard-save {
-  position: absolute;
-  left: calc(16.47 * var(--u));
-  top: calc(16.47 * var(--u));
 }
 .dcard-get {
   position: absolute;

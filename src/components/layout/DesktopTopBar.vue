@@ -6,7 +6,7 @@ import { useNavState } from './navState'
 import { icon } from '@/data/assets'
 
 /*
- * The desktop bar above every page: "البحث" field and the favourites button on the right,
+ * The desktop bar above every page: "البحث" field on the right,
  * "رجوع" on the left (inner pages). Home uses the smaller field (320×38.1) and no back button.
  * On the search page the field is live: typing updates the results; elsewhere Enter searches.
  * Lengths are Figma pixels × var(--u), the page scale.
@@ -45,9 +45,6 @@ void props
       <img class="dbar-search-icon" :src="icon.search" alt="" draggable="false" />
       <input id="dbar-q" v-model="q" class="dbar-input" type="search" :placeholder="t('search.placeholder')" autocomplete="off" enterkeyhint="search" @input="live" />
     </form>
-    <RouterLink :to="to.favorites()" class="dbar-fav" :aria-label="t('nav.favorites')" :title="t('nav.favorites')">
-      <img :src="icon.favoritesButton" alt="" draggable="false" />
-    </RouterLink>
     <button v-if="back" type="button" class="dbar-back at-pill" @click="goBack">{{ t('nav.back') }}</button>
   </div>
 </template>
@@ -93,22 +90,6 @@ void props
 .dbar-search:focus-within {
   outline: none;
 }
-.dbar-fav {
-  display: block;
-  flex: none;
-  width: calc(44 * var(--u));
-  height: calc(44 * var(--u));
-  border-radius: 999px;
-  transition: transform 0.15s var(--at-ease);
-}
-.dbar-fav:hover {
-  transform: scale(1.06);
-}
-.dbar-fav img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 .dbar-back {
   margin-inline-start: auto;
   width: calc(94 * var(--u));
@@ -137,9 +118,6 @@ void props
 .dbar--inner .dbar-input {
   padding-inline: calc(50.5 * var(--u)) calc(16 * var(--u));
   font-size: calc(14.553 * var(--u));
-}
-.dbar--inner .dbar-fav {
-  margin-top: calc(-0.6 * var(--u));
 }
 
 /* home: field 320 × 38.1. The cat of the banner below rises on the left in both languages,

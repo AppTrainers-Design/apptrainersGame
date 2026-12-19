@@ -10,7 +10,6 @@ export const router = createRouter({
     { path: '/', redirect: '/ar' },
     { path: '/:locale(ar|en)', name: 'home', component: () => import('@/pages/HomePage.vue') },
     { path: '/:locale(ar|en)/games', name: 'games', component: () => import('@/pages/GamesPage.vue') },
-    { path: '/:locale(ar|en)/favorites', name: 'favorites', component: () => import('@/pages/FavoritesPage.vue') },
     { path: '/:locale(ar|en)/search', name: 'search', component: () => import('@/pages/SearchPage.vue') },
     {
       path: '/:locale(ar|en)/category/:category',

@@ -11,7 +11,6 @@ import PlayerOverlay from '@/components/player/PlayerOverlay.vue'
 import RecCard from '@/components/player/RecCard.vue'
 import GameRow from '@/components/games/GameRow.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
-import SaveButton from '@/components/ui/SaveButton.vue'
 import { useBreakpoint } from '@/composables/useBreakpoint'
 import { useLocale } from '@/composables/useLocale'
 import { resetPlayer } from '@/stores/player'
@@ -19,7 +18,7 @@ import { games, otherGames, type GameId } from '@/data/games'
 
 /*
  * 18 • مشغّل اللعبة: the 16:9 stage with its toolbar (focus, full screen, sound, restart,
- * share, heart), then the other four games. Leaving the page resets the player.
+ * share), then the other four games. Leaving the page resets the player.
  */
 const route = useRoute()
 const { tier } = useBreakpoint()
@@ -58,7 +57,6 @@ onBeforeUnmount(resetPlayer)
         </RouterLink>
         <p class="pc-name" :class="{ 'at-latin': g.latin }">{{ gameName(game) }}</p>
         <p class="pc-cat">{{ t(`categories.${g.category}`) }}</p>
-        <SaveButton class="pc-save" :game="game" />
       </div>
       <PlayerControls variant="compact" class="pc-controls" />
     </section>
@@ -137,7 +135,7 @@ onBeforeUnmount(resetPlayer)
 .pc-name,
 .pc-cat {
   position: absolute;
-  inset-inline: 81px 64px;
+  inset-inline: 81px 16px;
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -159,11 +157,6 @@ onBeforeUnmount(resetPlayer)
   font-weight: 600;
   font-size: 14px;
   line-height: 26px;
-}
-.pc-save {
-  position: absolute !important;
-  inset-inline-end: 10px;
-  top: 14px;
 }
 .pc-controls {
   height: 68px;

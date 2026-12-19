@@ -9,13 +9,12 @@ export default {
   nav: {
     home: 'Home',
     games: 'All games',
-    favorites: 'Favourites',
     search: 'Search',
     categories: 'Categories',
     back: 'Back',
     appStore: 'App Store',
     main: 'Main navigation',
-    logo: 'AppTrainers — home',
+    logo: 'Upsat — home',
   },
   search: {
     placeholder: 'Search for a game',
@@ -48,15 +47,6 @@ export default {
     youMayLike: 'You may also like',
     allGames: 'All games',
     browseAll: 'Browse all games',
-  },
-  favorites: {
-    title: 'Favourites',
-    subtitle: 'Tap the heart next to a game to add or remove it.',
-    emptyTitle: 'No saved games yet',
-    emptyText: 'Tap the heart next to any game to find it here.',
-    discover: 'Discover games',
-    add: 'Add {name} to favourites',
-    remove: 'Remove {name} from favourites',
   },
   details: {
     title: 'Game details',

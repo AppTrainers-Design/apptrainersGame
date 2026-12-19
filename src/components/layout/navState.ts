@@ -8,8 +8,8 @@ import type { CategoryId } from '@/data/games'
  * "كل الألعاب", a category page lights that category;
  * mobile/tablet tabs — category, details and player light "كل الألعاب", search lights "بحث".
  */
-export type SideKey = 'home' | 'games' | 'favorites' | CategoryId
-export type TabKey = 'home' | 'games' | 'favorites' | 'search'
+export type SideKey = 'home' | 'games' | CategoryId
+export type TabKey = 'home' | 'games' | 'search'
 
 export function useNavState() {
   const route = useRoute()
@@ -20,8 +20,6 @@ export function useNavState() {
       case 'details':
       case 'play':
         return 'games'
-      case 'favorites':
-        return 'favorites'
       case 'category':
         return route.params.category as CategoryId
       default:
@@ -35,8 +33,6 @@ export function useNavState() {
       case 'play':
       case 'category':
         return 'games'
-      case 'favorites':
-        return 'favorites'
       case 'search':
         return 'search'
       default:

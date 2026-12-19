@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import AppIcon from '@/components/ui/AppIcon.vue'
-import SaveButton from '@/components/ui/SaveButton.vue'
 import { useLocale } from '@/composables/useLocale'
 import { gameOrder, games } from '@/data/games'
 
 /*
- * "مكتبة الألعاب" (245×353.1, desktop home): the five games with their App Store icon and
- * heart, in a bordered list. Rows open the game page. Figma pixels × var(--u) (page scale).
+ * "مكتبة الألعاب" (245×353.1, desktop home): the five games with their App Store icon, in a
+ * bordered list. Rows open the game page. Figma pixels × var(--u) (page scale).
  */
 const { t, to, gameName } = useLocale()
 </script>
@@ -20,7 +19,6 @@ const { t, to, gameName } = useLocale()
           <AppIcon :game="id" class="lib-icon" />
           <span class="lib-name" :class="{ 'at-latin': games[id].latin, 'lib-name--long': id === 'animal' }">{{ gameName(id) }}</span>
         </RouterLink>
-        <SaveButton class="lib-save" :game="id" list tone="none" size="calc(38.363 * var(--u))" />
         <span v-if="i < gameOrder.length - 1" class="lib-rule" aria-hidden="true" />
       </li>
     </ul>
@@ -84,7 +82,7 @@ const { t, to, gameName } = useLocale()
 .lib-name {
   position: absolute;
   inset-inline-start: calc(70.62 * var(--u));
-  inset-inline-end: calc(50 * var(--u));
+  inset-inline-end: calc(12 * var(--u));
   top: calc(6.97 * var(--u));
   overflow: hidden;
   white-space: nowrap;
@@ -99,11 +97,6 @@ const { t, to, gameName } = useLocale()
 }
 .lib-name--long {
   font-size: calc(13.95 * var(--u));
-}
-.lib-save {
-  position: absolute !important;
-  inset-inline-end: calc(6.98 * var(--u));
-  top: calc(8.72 * var(--u));
 }
 .lib-rule {
   position: absolute;

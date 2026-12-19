@@ -4,7 +4,6 @@ import Crop from '@/components/ui/Crop.vue'
 import Character from '@/components/ui/Character.vue'
 import MewBackdrop from '@/components/ui/MewBackdrop.vue'
 import Star from '@/components/ui/Star.vue'
-import SaveButton from '@/components/ui/SaveButton.vue'
 import { useLocale } from '@/composables/useLocale'
 import { resetPlayer } from '@/stores/player'
 import { animalTiles, games, storeUrl, type GameId } from '@/data/games'
@@ -12,8 +11,8 @@ import { art, img } from '@/data/assets'
 
 /*
  * Mobile/Feature (358×252: artwork on top, info below) and Tablet/Feature (770×200: artwork
- * 376 wide on the left, info on the right). Browse: heart + "تفاصيل اللعبة";
- * Details: heart + "تحميل" + "العب الآن". Width follows the page, height is fixed.
+ * 376 wide on the left, info on the right). Browse: "تفاصيل اللعبة";
+ * Details: "تحميل" + "العب الآن". Width follows the page, height is fixed.
  */
 const props = defineProps<{ game: GameId; context: 'browse' | 'details'; variant: 'mobile' | 'tablet' }>()
 const { t, to, gameName } = useLocale()
@@ -65,7 +64,6 @@ const isTablet = computed(() => props.variant === 'tablet')
           <RouterLink :to="to.play(game)" class="feat-btn feat-btn--play at-pill" @click="resetPlayer()">{{ t('details.playNow') }}</RouterLink>
           <a class="feat-btn feat-btn--store at-pill" :href="storeUrl(game)" target="_blank" rel="noopener">{{ t('details.download') }}</a>
         </template>
-        <SaveButton :game="game" size="44px" icon-size="22px" />
       </div>
     </div>
   </section>

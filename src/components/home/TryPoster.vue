@@ -5,7 +5,7 @@ import { icon, img } from '@/data/assets'
 
 /*
  * "بوستر • جرّب ألعابنا": the cat with headphones and the App Store pill (developer page).
- * 245×430.7 on the desktop home, 318×559 beside the favourites — the same poster, scaled.
+ * 245×430.7 on the desktop home; the poster scales with its column.
  */
 const { t } = useLocale()
 </script>

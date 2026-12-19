@@ -2,13 +2,12 @@
 import { computed } from 'vue'
 import PlayerControls from './PlayerControls.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
-import SaveButton from '@/components/ui/SaveButton.vue'
 import { useLocale } from '@/composables/useLocale'
 import { games, type GameId } from '@/data/games'
 
 /*
  * Player/Toolbar (84 tall, desktop): App Store icon (→ game page), name and category on the
- * right; heart, share, restart, sound, focus and full screen to the left. Figma px × var(--u).
+ * right; share, restart, sound, focus and full screen to the left. Figma px × var(--u).
  */
 const props = defineProps<{ game: GameId }>()
 const { t, to, gameName } = useLocale()
@@ -24,7 +23,6 @@ const g = computed(() => games[props.game])
       <p class="bar-name" :class="{ 'at-latin': g.latin }">{{ gameName(game) }}</p>
       <p class="bar-cat">{{ t(`categories.${g.category}`) }}</p>
     </div>
-    <SaveButton :game="game" tone="control" size="calc(48 * var(--u))" icon-size="calc(24 * var(--u))" />
     <PlayerControls variant="desktop" class="bar-controls" />
   </div>
 </template>

@@ -1,5 +1,5 @@
-/* Every static asset exported from the Figma file, imported once so Vite fingerprints them. */
-import logo from '@/assets/figma/brand/apptrainers-logo.png'
+/* Every static asset (the Figma exports plus the Upsat logo), imported once so Vite fingerprints them. */
+import logo from '@/assets/brand/upsat-logo.png'
 
 import appIcons from '@/assets/figma/games/app-icons.jpg'
 import backgrounds from '@/assets/figma/games/backgrounds.jpg'
@@ -8,7 +8,6 @@ import mewCat from '@/assets/figma/games/mew-cat.png'
 import posters from '@/assets/figma/games/posters.jpg'
 
 import noResults from '@/assets/figma/illustrations/no-results.png'
-import emptyFavorites from '@/assets/figma/illustrations/empty-favorites.png'
 
 import accent from '@/assets/figma/art/accent.svg'
 import arc1 from '@/assets/figma/art/arc-1.svg'
@@ -37,17 +36,11 @@ import appleDark from '@/assets/figma/icons/apple-dark.svg'
 import appleWhite from '@/assets/figma/icons/apple-white.svg'
 import close from '@/assets/figma/icons/close.svg'
 import exit from '@/assets/figma/icons/exit.svg'
-import favoritesButton from '@/assets/figma/icons/favorites-button.svg'
 import focus from '@/assets/figma/icons/focus.svg'
 import fullscreen from '@/assets/figma/icons/fullscreen.svg'
-import heartFilled from '@/assets/figma/icons/heart-filled.svg'
-import heartOutline from '@/assets/figma/icons/heart-outline.svg'
-import heartListFilled from '@/assets/figma/icons/heart-list-filled.svg'
-import heartListOutline from '@/assets/figma/icons/heart-list-outline.svg'
 import navAdventure from '@/assets/figma/icons/nav-adventure.svg'
 import navArcade from '@/assets/figma/icons/nav-arcade.svg'
 import navFamily from '@/assets/figma/icons/nav-family.svg'
-import navFavorites from '@/assets/figma/icons/nav-favorites.svg'
 import navGames from '@/assets/figma/icons/nav-games.svg'
 import navHome from '@/assets/figma/icons/nav-home.svg'
 import navTabletop from '@/assets/figma/icons/nav-tabletop.svg'
@@ -67,7 +60,6 @@ export const img = {
   mewCat,
   posters,
   noResults,
-  emptyFavorites,
 }
 
 export const art = {
@@ -98,13 +90,8 @@ export const icon = {
   appleWhite,
   close,
   exit,
-  favoritesButton,
   focus,
   fullscreen,
-  heartFilled,
-  heartOutline,
-  heartListFilled,
-  heartListOutline,
   mute,
   play,
   restart,
@@ -114,7 +101,6 @@ export const icon = {
   nav: {
     home: navHome,
     games: navGames,
-    favorites: navFavorites,
     adventure: navAdventure,
     arcade: navArcade,
     family: navFamily,

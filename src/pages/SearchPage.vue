@@ -82,7 +82,7 @@ const countShort = computed(() => t('search.resultsShort', { n: results.value.le
     </DesktopPage>
 
     <DesktopPage v-else :head="159" :title="t('search.resultsTitle')">
-      <EmptyState kind="search" variant="desktop" :query="query" />
+      <EmptyState variant="desktop" :query="query" />
       <YouMayLike class="sx-related sx-related--none" :games="related" variant="desktop" />
     </DesktopPage>
   </template>
@@ -107,7 +107,7 @@ const countShort = computed(() => t('search.resultsShort', { n: results.value.le
       <YouMayLike v-if="related.length" :games="related" :variant="tier" />
     </template>
     <template v-else>
-      <EmptyState kind="search" :variant="tier" :query="query" />
+      <EmptyState :variant="tier" :query="query" />
       <YouMayLike :games="related" :variant="tier" />
     </template>
   </CompactPage>

@@ -4,7 +4,6 @@ import Crop from '@/components/ui/Crop.vue'
 import Character from '@/components/ui/Character.vue'
 import MewBackdrop from '@/components/ui/MewBackdrop.vue'
 import Star from '@/components/ui/Star.vue'
-import SaveButton from '@/components/ui/SaveButton.vue'
 import { useLocale } from '@/composables/useLocale'
 import { resetPlayer } from '@/stores/player'
 import { animalTiles, games, storeUrl, type GameId } from '@/data/games'
@@ -12,7 +11,7 @@ import { art, icon, img } from '@/data/assets'
 
 /*
  * Games/Hero (1178×256, scaled as one piece to its column — 1080 wide on inner pages).
- * Browse: heart + "تفاصيل اللعبة". Details: heart + "حمّل من App Store" + "العب الآن".
+ * Browse: "تفاصيل اللعبة". Details: "حمّل من App Store" + "العب الآن".
  */
 const props = defineProps<{ game: GameId; context: 'browse' | 'details' }>()
 const { t, to, gameName } = useLocale()
@@ -71,11 +70,9 @@ const box = (x: number, y: number, w: number, hh: number) => ({ left: u(x), top:
       <p class="hero-tagline">{{ t(`game.${game}.tagline`) }}</p>
 
       <template v-if="context === 'browse'">
-        <SaveButton class="hero-save" :style="{ left: u(876) }" :game="game" size="calc(44 * var(--u))" icon-size="calc(22 * var(--u))" />
         <RouterLink :to="to.details(game)" class="hero-btn hero-btn--details at-pill">{{ t('details.details') }}</RouterLink>
       </template>
       <template v-else>
-        <SaveButton class="hero-save" :style="{ left: u(694) }" :game="game" size="calc(44 * var(--u))" icon-size="calc(22 * var(--u))" />
         <a class="hero-btn hero-btn--store at-pill" :href="storeUrl(game)" target="_blank" rel="noopener">{{ t('details.getFromStore') }}</a>
         <RouterLink :to="to.play(game)" class="hero-btn hero-btn--play at-pill" @click="resetPlayer()">
           <span>{{ t('details.playNow') }}</span>
@@ -160,10 +157,6 @@ const box = (x: number, y: number, w: number, hh: number) => ({ left: u(x), top:
 [dir='ltr'] .hero-title,
 [dir='ltr'] .hero-tagline {
   text-align: right;
-}
-.hero-save {
-  position: absolute;
-  top: calc(176 * var(--u));
 }
 .hero-btn {
   position: absolute;

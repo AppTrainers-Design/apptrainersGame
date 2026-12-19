@@ -9,13 +9,12 @@ export default {
   nav: {
     home: 'الرئيسية',
     games: 'كل الألعاب',
-    favorites: 'المفضلة',
     search: 'بحث',
     categories: 'التصنيفات',
     back: 'رجوع',
     appStore: 'App Store',
     main: 'التنقّل الرئيسي',
-    logo: 'AppTrainers — الرئيسية',
+    logo: 'Upsat — الرئيسية',
   },
   search: {
     placeholder: 'ابحث عن لعبة',
@@ -48,15 +47,6 @@ export default {
     youMayLike: 'ألعاب قد تعجبك',
     allGames: 'كل الألعاب',
     browseAll: 'تصفّح كل الألعاب',
-  },
-  favorites: {
-    title: 'المفضلة',
-    subtitle: 'اضغط على القلب بجانب اللعبة لإضافتها أو إزالتها.',
-    emptyTitle: 'لسّه ما حفظت ألعاب',
-    emptyText: 'اضغط على القلب بجانب أي لعبة عشان تلاقيها هون.',
-    discover: 'اكتشف الألعاب',
-    add: 'أضف {name} إلى المفضلة',
-    remove: 'أزل {name} من المفضلة',
   },
   details: {
     title: 'تفاصيل اللعبة',

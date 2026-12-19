@@ -1,36 +1,27 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
-import SaveButton from '@/components/ui/SaveButton.vue'
 import { useLocale } from '@/composables/useLocale'
 import { games, storeUrl, type GameId } from '@/data/games'
 
 /*
- * A game in a list: App Store icon, name, category, heart.
- * mobile 68 / tablet 72 tall (bordered, favourites · search · player suggestions);
- * desktop 95.4 tall (favourites and search suggestions) adds the "حمّل اللعبة" pill.
+ * A game in a list: App Store icon, name, category.
+ * mobile 68 / tablet 72 tall (bordered, search · player suggestions);
+ * desktop 95.4 tall (search suggestions) adds the "حمّل اللعبة" pill.
  * Desktop lengths use the page scale var(--u).
  */
-const props = defineProps<{ game: GameId; variant: 'mobile' | 'tablet' | 'desktop'; shadow?: boolean }>()
+const props = defineProps<{ game: GameId; variant: 'mobile' | 'tablet' | 'desktop' }>()
 const { t, to, gameName } = useLocale()
 const g = computed(() => games[props.game])
 </script>
 
 <template>
-  <article class="grow" :class="[`grow--${variant}`, { 'grow--shadow': shadow }]">
+  <article class="grow" :class="`grow--${variant}`">
     <RouterLink :to="to.details(game)" class="grow-link">
       <AppIcon :game="game" class="grow-icon" />
       <span class="grow-name" :class="{ 'at-latin': g.latin }">{{ gameName(game) }}</span>
       <span class="grow-cat">{{ t(`categories.${g.category}`) }}</span>
     </RouterLink>
-    <SaveButton
-      v-if="variant === 'desktop'"
-      class="grow-save"
-      :game="game"
-      size="calc(40.348 * var(--u))"
-      icon-size="calc(20.174 * var(--u))"
-    />
-    <SaveButton v-else class="grow-save" :game="game" size="44px" icon-size="22px" />
     <a v-if="variant === 'desktop'" class="grow-get at-pill" :href="storeUrl(game)" target="_blank" rel="noopener">{{ t('home.getGame') }}</a>
   </article>
 </template>
@@ -68,9 +59,6 @@ const g = computed(() => games[props.game])
   color: var(--at-color-text-secondary);
   font-weight: 600;
 }
-.grow-save {
-  position: absolute;
-}
 
 /* mobile & tablet */
 .grow--mobile,
@@ -102,7 +90,7 @@ const g = computed(() => games[props.game])
 .grow--tablet .grow-name,
 .grow--mobile .grow-cat,
 .grow--tablet .grow-cat {
-  inset-inline: 68px 66px;
+  inset-inline: 68px 16px;
 }
 .grow--mobile .grow-name,
 .grow--tablet .grow-name {
@@ -119,20 +107,10 @@ const g = computed(() => games[props.game])
   font-size: 13px;
   line-height: 20px;
 }
-.grow--mobile .grow-save,
-.grow--tablet .grow-save {
-  inset-inline-end: 12px;
-  top: 50%;
-  margin-top: -22px;
-}
-
-/* desktop (Figma 734.5 × 95.37 in favourites, 680.4 × 95.37 in search) */
+/* desktop (Figma 680.4 × 95.37 in search) */
 .grow--desktop {
   height: calc(95.368 * var(--u));
   border-radius: calc(20.174 * var(--u));
-}
-.grow--shadow {
-  filter: drop-shadow(0 calc(4.585 * var(--u)) calc(6.419 * var(--u)) #1c0f3b14);
 }
 .grow--desktop .grow-icon {
   inset-inline-start: calc(14.67 * var(--u));
@@ -143,7 +121,7 @@ const g = computed(() => games[props.game])
 }
 .grow--desktop .grow-name,
 .grow--desktop .grow-cat {
-  inset-inline: calc(99.04 * var(--u)) calc(200 * var(--u));
+  inset-inline: calc(99.04 * var(--u)) calc(145 * var(--u));
 }
 .grow--desktop .grow-name {
   top: calc(9.17 * var(--u));
@@ -156,10 +134,6 @@ const g = computed(() => games[props.game])
   font-size: calc(14.672 * var(--u));
   line-height: calc(31.178 * var(--u));
   font-weight: 700;
-}
-.grow--desktop .grow-save {
-  inset-inline-end: calc(144.89 * var(--u));
-  top: calc(27.51 * var(--u));
 }
 .grow-get {
   position: absolute;

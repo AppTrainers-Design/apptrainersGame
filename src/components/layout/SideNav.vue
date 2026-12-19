@@ -6,14 +6,13 @@ import { useNavState, type SideKey } from './navState'
 import { sidebarCategoryOrder } from '@/data/games'
 import { icon, img } from '@/data/assets'
 
-/* Navigation/Sidebar (224 wide, desktop): logo, the three main pages, then the five categories. */
+/* Navigation/Sidebar (224 wide, desktop): logo, the two main pages, then the five categories. */
 const { t, to } = useLocale()
 const { side } = useNavState()
 
 const main = [
   { key: 'home' as SideKey, label: 'nav.home', icon: icon.nav.home, to: to.home },
   { key: 'games' as SideKey, label: 'nav.games', icon: icon.nav.games, to: to.games },
-  { key: 'favorites' as SideKey, label: 'nav.favorites', icon: icon.nav.favorites, to: to.favorites },
 ]
 </script>
 
@@ -60,13 +59,14 @@ const main = [
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 30px 14px 24px;
+  padding: 24px 14px 24px;
 }
+/* Upsat logo (560×253): 156 wide, the width the sidebar has always given the logo */
 .side-logo {
   display: block;
   align-self: center;
   width: 156px;
-  height: 41px;
+  aspect-ratio: 560 / 253;
   border-radius: 6px;
 }
 .side-logo img {
@@ -79,7 +79,7 @@ const main = [
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 37px 0 0;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
 }

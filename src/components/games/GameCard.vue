@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import GamePoster from './GamePoster.vue'
-import SaveButton from '@/components/ui/SaveButton.vue'
 import { useLocale } from '@/composables/useLocale'
 import { games, type GameId } from '@/data/games'
 
 /*
- * Mobile/Game card (173×140) and Tablet/Game card (244.67×180): poster, heart, name, category.
+ * Mobile/Game card (173×140) and Tablet/Game card (244.67×180): poster, name, category.
  * Width follows the grid; height is fixed by the responsive spec. Tapping the card opens the details.
  */
 const props = defineProps<{ game: GameId; variant: 'mobile' | 'tablet' }>()
@@ -21,13 +20,6 @@ const g = computed(() => games[props.game])
       <span class="gcard-name" :class="{ 'at-latin': g.latin }">{{ gameName(game) }}</span>
       <span class="gcard-cat">{{ t(`categories.${g.category}`) }}</span>
     </RouterLink>
-    <SaveButton
-      class="gcard-save"
-      :game="game"
-      hit="44px"
-      :size="variant === 'mobile' ? '30px' : '32px'"
-      :icon-size="variant === 'mobile' ? '15px' : '16px'"
-    />
   </article>
 </template>
 
@@ -82,11 +74,6 @@ const g = computed(() => games[props.game])
   right: 10px;
   color: var(--at-color-text-secondary);
   font-weight: 600;
-}
-.gcard-save {
-  position: absolute;
-  top: 1px;
-  left: 1px;
 }
 
 /* Mobile/Game card */

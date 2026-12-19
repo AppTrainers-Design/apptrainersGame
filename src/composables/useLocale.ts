@@ -12,7 +12,6 @@ export function useLocale() {
   const to = {
     home: () => ({ name: 'home', params: { locale: locale.value } }),
     games: () => ({ name: 'games', params: { locale: locale.value } }),
-    favorites: () => ({ name: 'favorites', params: { locale: locale.value } }),
     search: (q?: string) => ({ name: 'search', params: { locale: locale.value }, query: q ? { q } : {} }),
     category: (category: CategoryId) => ({ name: 'category', params: { locale: locale.value, category } }),
     details: (game: GameId) => ({ name: 'details', params: { locale: locale.value, game } }),

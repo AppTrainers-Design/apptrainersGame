@@ -4,19 +4,20 @@ import { useLocale } from '@/composables/useLocale'
 import { img } from '@/data/assets'
 
 /*
- * "لسّه ما حفظت ألعاب" (empty favourites → اكتشف الألعاب) and "ما لقينا لعبة باسم «…»"
- * (no search results → بحث جديد). Mobile/tablet: centred card. Desktop: favourites is the
- * centred 980×628 card, no results the 1080×284 card with the art on the far side.
+ * "ما لقينا لعبة باسم «…»" (no search results → بحث جديد). Mobile/tablet: centred card.
+ * Desktop: the 1080×284 card with the art on the far side.
  */
-const props = defineProps<{ kind: 'favorites' | 'search'; variant: 'mobile' | 'tablet' | 'desktop'; query?: string }>()
+const props = defineProps<{ variant: 'mobile' | 'tablet' | 'desktop'; query?: string }>()
 const { t, to } = useLocale()
 
-const content = computed(() =>
-  props.kind === 'favorites'
-    ? { image: img.emptyFavorites, title: t('favorites.emptyTitle'), text: t('favorites.emptyText'), action: t('favorites.discover'), to: to.games() }
-    : { image: img.noResults, title: t('search.noResultsTitle', { q: props.query ?? '' }), text: t('search.noResultsText'), action: t('search.newSearch'), to: to.search() },
-)
-const layout = computed(() => (props.variant === 'desktop' ? (props.kind === 'favorites' ? 'dfav' : 'dsearch') : props.variant))
+const content = computed(() => ({
+  image: img.noResults,
+  title: t('search.noResultsTitle', { q: props.query ?? '' }),
+  text: t('search.noResultsText'),
+  action: t('search.newSearch'),
+  to: to.search(),
+}))
+const layout = computed(() => (props.variant === 'desktop' ? 'dsearch' : props.variant))
 </script>
 
 <template>
@@ -100,42 +101,6 @@ const layout = computed(() => (props.variant === 'desktop' ? (props.kind === 'fa
   border-radius: 23px;
   font-weight: 800;
   font-size: 15px;
-}
-
-/* desktop favourites (980×628, centred in the 1080 column) */
-.empty--dfav {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: calc(980 * var(--u));
-  min-height: calc(628 * var(--u));
-  margin-inline: auto;
-  padding: calc(36.6 * var(--u)) calc(40 * var(--u)) calc(48 * var(--u));
-  border-radius: calc(18.302 * var(--u));
-  text-align: center;
-}
-.empty--dfav .empty-art {
-  width: calc(316.129 * var(--u));
-  height: calc(237.097 * var(--u));
-}
-.empty--dfav .empty-title {
-  margin-top: calc(11.65 * var(--u));
-  font-weight: 900;
-  font-size: calc(28.285 * var(--u));
-  line-height: calc(54.075 * var(--u));
-}
-.empty--dfav .empty-text {
-  margin-top: calc(9.14 * var(--u));
-  font-size: calc(17.47 * var(--u));
-  line-height: calc(41.596 * var(--u));
-}
-.empty--dfav .empty-action {
-  margin-top: calc(42.43 * var(--u));
-  width: calc(176.367 * var(--u));
-  height: calc(39.932 * var(--u));
-  border-radius: calc(19.966 * var(--u));
-  font-weight: 700;
-  font-size: calc(14.143 * var(--u));
 }
 
 /* desktop no results (1080×284): text column on the start side, art on the end side */
